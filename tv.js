@@ -49,7 +49,9 @@
   // 새가족 단계 보드: 지금 해야 할 단계(다음 단계) 칸에 이름을 놓습니다. 중단한 분은 빼고, 정착한 분은 "인계 대기".
   function stageBoard(state, at = K.now()) {
     const today = C.iso(at);
-    const cols = N.STAGES.filter(s => s.key !== 'registered').map(s => ({ key: s.key, label: s.key === 'settled' ? '정착 확인' : s.label, people: [] }));
+    // TV 칸은 좁으므로 단계 이름을 한 줄로 들어가게 줄여 씁니다(모든 칸이 같은 줄 수).
+    const TV_SHORT = { groupInvite: '단톡방 초대', education: '교육 4과목', matching: '양육 매칭', fellowship: '새사귐반', settled: '정착 확인' };
+    const cols = N.STAGES.filter(s => s.key !== 'registered').map(s => ({ key: s.key, label: TV_SHORT[s.key] || s.label, people: [] }));
     cols.push({ key: 'handover', label: '인계 대기', people: [] });
     let paused = 0;
     for (const p of N.newcomers(state)) {
@@ -121,7 +123,7 @@
   function stageSlide(b) {
     return `<div class="tv-summary">${stat('진행 중', b.total, '명')}${stat('늦어진 분', b.late, '명', '예정일이 지났거나 교육 미시작', b.late ? 'bad' : '')}${stat('정착 · 인계 대기', b.cols[b.cols.length - 1].people.length, '명')}${stat('중단', b.paused, '명', '현황판에 표시 안 함')}</div>
       <ol class="tv-steps">${b.cols.map((c, i) => `<li class="tv-step${c.people.some(x => x.late) ? ' has-late' : ''}${c.people.length ? '' : ' empty'}">
-        <div class="tv-step-head"><span class="tv-step-no">${i + 1}</span><span class="tv-step-label">${esc(c.label)}</span><b>${c.people.length}</b></div>
+        <div class="tv-step-head"><span class="tv-step-no">${i + 1}</span><span class="tv-step-label" title="${esc(c.label)}">${esc(c.label)}</span><b>${c.people.length}</b></div>
         <ul>${c.people.slice(0, MAX.col).map(x => `<li class="${x.late ? 'late' : ''}"><span class="tv-name">${esc(x.name)}</span><span class="tv-sub">${esc(x.district)}${x.weeks ? ' · ' + x.weeks + '주' : ''}</span></li>`).join('')}${c.people.length > MAX.col ? `<li class="tv-more">외 ${c.people.length - MAX.col}명</li>` : ''}</ul></li>`).join('')}</ol>`;
   }
   function eduSlide(e) {
