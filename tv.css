@@ -73,10 +73,11 @@
 .tv-step { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: calc(.8 * var(--u)); min-width: 0; box-shadow: var(--shadow-sm); }
 .tv-step.empty { background: var(--surface-2); box-shadow: none; }
 .tv-step.has-late { border-color: color-mix(in oklab, var(--bad) 45%, var(--line)); }
-.tv-step-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(.5 * var(--u)); height: calc(4.2 * var(--u)); padding-bottom: calc(.6 * var(--u)); margin-bottom: calc(.6 * var(--u)); border-bottom: 1px solid var(--line); }
+.tv-step-head { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'no num' 'lab lab'; align-items: center; gap: calc(.4 * var(--u)) calc(.5 * var(--u)); padding-bottom: calc(.6 * var(--u)); margin-bottom: calc(.6 * var(--u)); border-bottom: 1px solid var(--line); }
+.tv-step-head .tv-step-no { grid-area: no; } .tv-step-head b { grid-area: num; justify-self: end; }
 .tv-step-head b { font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
 .tv-step.empty .tv-step-head b { color: var(--muted); }
-.tv-step-label { font-size: var(--fs-sm); font-weight: 700; line-height: 1.25; }
+.tv-step-label { grid-area: lab; font-size: var(--fs-sm); font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .tv-step-no { display: inline-grid; place-items: center; width: calc(1.9 * var(--u)); height: calc(1.9 * var(--u)); border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--fs-xs); flex: none; }
 .tv-step.empty .tv-step-no { background: var(--line-strong); }
 .tv-step-no.sm { width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u)); margin-right: calc(.4 * var(--u)); vertical-align: middle; }
