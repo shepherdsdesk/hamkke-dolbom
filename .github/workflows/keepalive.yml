@@ -1,0 +1,28 @@
+name: 서버 깨우기
+on:
+  schedule:
+    - cron: '23 1 * * 1,4'   # 월·목 오전 10시 23분(한국 시각)
+  workflow_dispatch:          # Actions 화면에서 "Run workflow"로 바로 실행
+permissions:
+  contents: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 서버에 가볍게 물어보기(읽기만)
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 20 "https://jbxsqhpdtfvhewnltqfi.supabase.co/rest/v1/church_members?select=user_id&limit=1" -H "apikey: sb_publishable_-VCcARbSXStgMXT1n8mreA_ztl__Qax")
+          echo "서버 응답: $code"
+          # 200(읽힘) 또는 401(로그인 안 한 접근을 데이터베이스가 거절함)이면 서버가 깨어 있는 것입니다.
+          case "$code" in 200|401) ;; *) echo "서버가 응답하지 않습니다. Supabase에서 프로젝트가 일시정지되었는지 확인하세요."; exit 1;; esac
+      - name: 30일마다 기록 한 줄(예약 실행이 멈추지 않게)
+        run: |
+          last=$(cat keepalive.txt 2>/dev/null || echo 2000-01-01)
+          days=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 86400 ))
+          if [ "$days" -ge 30 ]; then
+            date +%F > keepalive.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add keepalive.txt && git commit -m "서버 깨우기 기록" && git push
+          fi
