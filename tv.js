@@ -184,7 +184,7 @@
       const hide = (ctx.state.settings || []).find(x => x.id === 'tv')?.showNames === false;
       return `<div class="eyebrow">통계</div><h1 class="page-title">TV 현황판</h1>
       <ol class="flow"><li>"담당자"에서 역할 <b>TV 현황판</b>으로 계정 만들기</li><li>TV 브라우저에서 받은 링크 열기</li><li>저절로 넘어가며 보임</li></ol>
-      <section class="card"><h2>TV에 보이는 것</h2>
+      <section class="card"><h2>TV 주소</h2><p class="muted small">TV 브라우저에서 이 주소를 열고, TV 계정의 이름과 코드로 한 번 로그인하면 계속 보입니다.</p><div class="code-box"><span class="code" id="tvUrl">${esc(new URL('?for=tv', location.href.split('?')[0].split('#')[0]).href)}</span><button type="button" id="tvUrlCopy">복사</button></div></section><section class="card"><h2>TV에 보이는 것</h2>
         <p class="muted">심방 현황(교구별 돌봄 비율, 심방사역자별 이번 주 연락과 보고), 새가족 단계(단계마다 이름), 새가족교육 4과목(이수·결석·보강·미수강)을 20초마다 번갈아 보여 주고, 3분마다 새 자료를 불러옵니다.</p>
         <p class="notice small">TV 계정은 서버에서 <b>보기 전용</b>입니다. 아무것도 고치거나 저장할 수 없고, 전화번호·생일·연락 메모·기도제목·소통 메모·사랑방 이름은 서버가 아예 보내지 않습니다.</p>
         <form id="tvForm" class="stack"><label class="check"><input type="checkbox" name="hideNames" ${hide ? 'checked' : ''}> TV에서 성도 이름 가리기 <span class="muted small">(켜면 "김○○"처럼 보임 · 외부 손님이 드나드는 곳에서만)</span></label>
@@ -192,7 +192,7 @@
       <section class="card"><h2>미리 보기</h2><div class="tv-preview">${Pages.tv.render(ctx)}</div></section>`;
     },
     bind(ctx) {
-      $('#tvForm').onsubmit = async e => {
+      const cp = $('#tvUrlCopy'); if (cp) cp.onclick = e => root.UI.copyText($('#tvUrl').textContent, e.target); $('#tvForm').onsubmit = async e => {
         e.preventDefault(); const showNames = new FormData(e.target).get('hideNames') !== 'on';
         await ctx.commit(s => { const r = s.settings.find(x => x.id === 'tv'); if (r) r.showNames = showNames; else s.settings.push({ id: 'tv', showNames }); }, showNames ? 'TV에 이름을 그대로 보입니다.' : 'TV에 이름을 가려서 보입니다.');
       };
