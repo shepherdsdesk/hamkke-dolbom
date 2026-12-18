@@ -152,8 +152,8 @@
       <footer class="tv-foot"><span>${data && !data.showNames ? '성도 이름은 가려서 보입니다 · ' : ''}전화번호 · 메모 · 기도제목은 보이지 않습니다</span><span>${fetchedAt ? '갱신 ' + pad(fetchedAt.getHours()) + ':' + pad(fetchedAt.getMinutes()) + ' · ' : ''}${esc(root.UI.CREDIT)}</span></footer></div>`;
   }
   async function fetchData(ctx) {
-    try { data = await store.tv(); error = ''; fetchedAt = K.now(); }
-    catch (e) { error = /NOT_ALLOWED/.test(e.message) ? 'TV 현황판 계정(또는 관리자)만 볼 수 있습니다.' : '서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'; }
+    try { data = await (root.HAMKKE_TV_KEY && store.tvPublic ? store.tvPublic(root.HAMKKE_TV_KEY) : store.tv()); error = ''; fetchedAt = K.now(); }
+    catch (e) { error = /NOT_ALLOWED/.test(e.message) ? (root.HAMKKE_TV_KEY ? '이 TV 링크는 꺼졌거나 바뀌었습니다. 관리자에게 새 링크를 받아 주세요.' : 'TV 현황판 계정(또는 관리자)만 볼 수 있습니다.') : '서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'; }
     paint(ctx, true);
   }
   // keep=true: 자료만 새로 그림(넘기기 시간은 그대로)
