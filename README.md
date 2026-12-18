@@ -10,6 +10,7 @@
 | 새가족위원 | https://shepherdsdesk.github.io/hamkke-dolbom/?for=new | 이름+코드 → 새가족 화면(현황판·문자·주간 보고) |
 | 관리자 | https://shepherdsdesk.github.io/hamkke-dolbom/?for=admin | 이메일 로그인 → 관리 화면(담당자·교구·명단·매칭·배정·예문·테마) |
 | 교구 목사 · 새가족팀 | https://shepherdsdesk.github.io/hamkke-dolbom/ | 이름+코드 → 맡은 범위의 화면 |
+| TV 현황판(새가족부실 TV) | https://shepherdsdesk.github.io/hamkke-dolbom/?for=tv | TV 계정 이름+코드 → 보기 전용 현황판(심방·새가족 단계·교육) |
 | 사용 안내(설치법·자주 묻는 질문) | https://shepherdsdesk.github.io/hamkke-dolbom/guide/ | 누구나 |
 | 시연(가상 자료, 서버와 연결 안 됨) | https://shepherdsdesk.github.io/hamkke-dolbom/demo.html | 누구나 · 목사님들께 보여 드릴 때 |
 
