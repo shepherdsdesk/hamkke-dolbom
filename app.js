@@ -32,7 +32,7 @@
     set: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
   };
   const ADMIN_AREAS = [
-    { key: 'people', label: '사람·명단', hint: '담당자 · 명단 · 교구', items: [['staff', '등록 · 코드 발급 · 접근 중지 · 주소 문자'], ['imports', '교적 엑셀 올리기 · 양식 받기'], ['roster', '돌봄 성도 · 새가족 명단 보기'], ['groups', '교구 이름 · 심방사역자 있는 교구']] },
+    { key: 'people', label: '사역자·성도 명단', hint: '담당자 · 명단 · 교구', items: [['staff', '등록 · 코드 발급 · 접근 중지 · 주소 문자'], ['imports', '교적 엑셀 올리기 · 양식 받기'], ['roster', '돌봄 성도 · 새가족 명단 보기'], ['groups', '교구 이름 · 심방사역자 있는 교구']] },
     { key: 'new', label: '새가족', hint: '현황 · 교육 · 매칭 · 인계', items: [['board', '단계별 진행 · 다음 할 일'], ['attendance', '새가족교육 4과목 출석'], ['matching', '4과목 마친 분과 양육도우미 잇기'], ['handover', '정착한 분을 교구로 인계'], ['nreports', '새가족위원 주간 보고 보기']] },
     { key: 'visit', label: '심방', hint: '할 일 · 성도 · 보고', items: [['today', '교구를 골라 오늘 할 일'], ['people', '교구 성도 · 연락 기록'], ['assign', '교구별 심방사역자와 성도 현황'], ['reports', '심방사역자 주간 보고 보기']] },
     { key: 'sms', label: '문자', hint: '보내기 · 예문', items: [['message', '받는 사람 → 예문 → 문자 앱'], ['templates', '교회 공통 예문 · 기준 일수']] },
